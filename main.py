@@ -1,15 +1,13 @@
-import functions_framework
+from fastapi import FastAPI
+
+app = FastAPI()
 
 
-@functions_framework.http
-def hello_http(request):
-    request_json = request.get_json(silent=True)
-    request_args = request.args
+@app.get("/")
+def read_root():
+    return {"message": "Hello, World!"}
 
-    if request_json and 'name' in request_json:
-        name = request_json['name']
-    elif request_args and 'name' in request_args:
-        name = request_args['name']
-    else:
-        name = 'World'
-    return f'Hello {name}!'
+
+@app.get("/items/{item_id}")
+def read_item(item_id: int):
+    return {"item_id": item_id}

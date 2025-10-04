@@ -1,2 +1,3 @@
 .vscode
 func-env
+__pycache__
